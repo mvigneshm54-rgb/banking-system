@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Banking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Banking System</h1>
+
+        <!-- Account Creation Form -->
+        <div id="create-account-section">
+            <h2>Create Account</h2>
+            <input type="text" id="account-holder" placeholder="Account Holder's Name">
+            <input type="text" id="account-number" placeholder="Account Number">
+            <button onclick="createAccount()">Create Account</button>
+        </div>
+
+        <!-- Banking Actions Section -->
+        <div id="banking-actions-section" style="display:none;">
+            <h2>Banking Actions</h2>
+            <p id="welcome-message"></p>
+
+            <div>
+                <button onclick="showDeposit()">Deposit</button>
+                <button onclick="showWithdraw()">Withdraw</button>
+                <button onclick="showTransfer()">Transfer</button>
+                <button onclick="viewBalance()">View Balance</button>
+                <button onclick="viewTransactionHistory()">Transaction History</button>
+            </div>
+
+            <!-- Deposit Form -->
+            <div id="deposit-section" style="display:none;">
+                <input type="number" id="deposit-amount" placeholder="Amount to Deposit">
+                <button onclick="deposit()">Deposit</button>
+                <button onclick="closeDeposit()">Cancel</button>
+            </div>
+
+            <!-- Withdraw Form -->
+            <div id="withdraw-section" style="display:none;">
+                <input type="number" id="withdraw-amount" placeholder="Amount to Withdraw">
+                <button onclick="withdraw()">Withdraw</button>
+                <button onclick="closeWithdraw()">Cancel</button>
+            </div>
+
+            <!-- Transfer Form -->
+            <div id="transfer-section" style="display:none;">
+                <input type="text" id="transfer-account-number" placeholder="Receiver Account Number">
+                <input type="number" id="transfer-amount" placeholder="Amount to Transfer">
+                <button onclick="transfer()">Transfer</button>
+                <button onclick="closeTransfer()">Cancel</button>
+            </div>
+
+            <!-- Balance Display -->
+            <div id="balance-section" style="display:none;">
+                <p>Your balance: <span id="balance"></span></p>
+            </div>
+
+            <!-- Transaction History -->
+            <div id="transaction-history-section" style="display:none;">
+                <h3>Transaction History</h3>
+                <ul id="transaction-history"></ul>
+                <button onclick="closeTransactionHistory()">Close</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
